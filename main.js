@@ -62,7 +62,10 @@ const myapp = createApp({
     load();
 
     const getHistoryText = () => {
-      return waterTubes.history.map(x=>`move ${COLORS[x.color] || x.color} x ${x.count} from ${x.from} to ${x.to}`).join('\n')
+      return waterTubes.history.map(x=>{
+        const color = color_zh?.[COLORS?.[x.color]] ?? x.color;
+        return `⬇️ 移动 ${color} : ${x.from}号 ➡️ ${x.to}号`;
+      }).join('\n')
     };
     const getHistoryLength = () => {
       return waterTubes.history.length;
@@ -95,6 +98,7 @@ const myapp = createApp({
       }
       if (waterTubes.isSorted) {
         console.log('恭喜完成！');
+        firfe_showToast('恭喜完成本关！')
       }
       save();
     };

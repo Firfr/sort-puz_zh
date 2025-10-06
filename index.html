@@ -1,17 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="favicon.png">
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SortPuz: Water Color Sort Puzzle Game</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
+    <title>分类谜题: 多彩水瓶分类益智游戏</title>
+    <link href="remote_files/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="./dark.css">
     <style>
+      html,body{
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+      }
       body {
         --color-light-fff: #fff;
         --color-light-black: black;
         --color-light-black-trans: rgba(0,0,0,0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
       .toast {
         text-align: center;
@@ -26,11 +36,13 @@
       .tube-wrap {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         padding-top: 15px;
       }
       .tube {
         width: 30px;
-        margin-right: 20px;
+        margin-left: 10px;
+        margin-right: 10px;
         height: fit-content;
       }
       .tube-active {
@@ -47,15 +59,51 @@
       .tube__layer:first-child {
         border-radius: 5px 5px 0 0;
       }
+      .row{
+        text-align: center;
+      }
+      .hstack {
+        justify-content: center;
+      }
+      /* 弹出消息样式 */
+      .firfe_toast {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        background-color: #333;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+        z-index: 9999;
+        opacity: 1;
+        transition: opacity 0.5s ease-out;
+        border: #ffffff 1px solid;
+      }
+  
+      /* 消失时的透明效果 */
+      .firfe_toast.hide {
+        opacity: 0;
+      }
+      #firfe-add {
+        text-align: center;
+        padding-top: 10px;
+      }
+      #firfe-add a {
+        text-decoration: none;
+        color: rgb(204, 204, 204);
+        padding: 0px 8px;
+      }
     </style>
-    <script src="https://unpkg.com/vue@3.2.33/dist/vue.global.prod.js"></script>
+    <script src="remote_files/vue.global.prod.js"></script>
   </head>
   <body class="dark">
     <div class="container">
       <!-- <button class="btn btn-outline-secondary fixed" onClick=""></button> -->
       <div class="row">
-        <h1>SortPuz</h1>
-        <h2>Water Color Sort Puzzle Game</h2>
+        <h1>SortPuz 分类谜题</h1>
+        <h2>多彩水瓶分类益智游戏</h2>
         <p>把相同颜色的饮料都倒到同一个杯子里吧！</p>
         <br/>
       </div>
@@ -102,9 +150,14 @@
         <div>
           <div>步数：{{ getHistoryLength() }}</div>
           <div>历史步骤：</div>
-          <div style="white-space: pre">
+          <div style="white-space: pre; border: 1px solid #ccc;
+                      overflow-y: auto; height: 200px;">
             {{ getHistoryText() }}
           </div>
+        </div>
+        <div id="firfe-add">
+          <a href="https://github.com/yqianjiang/sort-puz" target="_blank">原项目仓库</a>
+          <a href="https://github.com/Firfr/sort-puz_zh" target="_blank">镜像制作仓库</a>
         </div>
         <div class="toast-container position-fixed top-50 start-50 translate-middle">
           <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true" :style="msg ? 'display:block':''">
@@ -116,8 +169,38 @@
       </div>
     </div>
 
+    <script>
+      const color_zh = {
+        red6:"珊瑚红",   yellow2:"浅柠黄", green3:"薄荷绿",
+        cyan3:"天青蓝",  blue7:"电光蓝",   purple7:"薰衣草紫",
+        gray5:"浅灰",    pink2:"浅粉红",   pink6:"玫瑰红",
+        orange5:"橘橙",  yellow9:"棕黄",   green7:"深翠绿",
+        blueGray8:"灰蓝",blue10:"深藏蓝",  pink9:"酒红",
+        gray9:"深灰", 
+      };
+    </script>
     <script src="configs.js"></script>
     <script src="waterTube.js"></script>
     <script src="main.js"></script>
+    <script>
+    // 创建弹出消息
+      function firfe_showToast(message, duration = 3000) {
+        const toast = document.createElement('div');
+        toast.className = 'firfe_toast';
+        toast.textContent = message;
+  
+        document.body.appendChild(toast);
+  
+        // 3秒后开始淡出
+        setTimeout(() => {
+          toast.classList.add('hide');
+  
+          // 完全消失后从 DOM 移除
+          setTimeout(() => {
+            document.body.removeChild(toast);
+          }, 500); // 与 CSS transition 时间匹配
+        }, duration);
+      }
+    </script>
   </body>
 </html>
